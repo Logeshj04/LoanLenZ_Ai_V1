@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+/* Define design tokens */
+:root {
+  --font-family-sans: 'Inter', system-ui, sans-serif;
+
+  /* Custom animations */
+  --animate-pulse-slow: pulse 3s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+
+  /* Custom colors */
+  --color-glass-bg: rgb(255 255 255 / 0.8);
+  --color-glass-border: rgb(255 255 255 / 0.2);
+  --color-glass-ring: rgb(255 255 255 / 0.3);
+
+  /* Custom shadows */
+  --shadow-glass: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+  --shadow-glass-lg: 0 35px 60px -12px rgb(0 0 0 / 0.3);
+}
+
+/* Animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgb(59 130 246 / 0.5); }
+  to   { box-shadow: 0 0 40px rgb(59 130 246 / 0.8); }
+}
+
+@keyframes shimmer {
+  to { transform: translateX(200%) skewX(-12deg); }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .glass-card {
+    background-color: var(--color-glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--color-glass-border);
+    box-shadow: var(--shadow-glass);
+    border-radius: 1.5rem;
+  }
+
+  .glass-card-lg {
+    background-color: var(--color-glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-glass-border);
+    box-shadow: var(--shadow-glass-lg);
+    border-radius: 2rem;
+  }
+
+  .text-gradient-primary {
+    background: linear-gradient(to right, rgb(30 41 59), rgb(30 64 175));
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .bg-gradient-primary {
+    background: linear-gradient(to right, rgb(37 99 235), rgb(29 78 216));
+  }
+
+  .bg-gradient-success {
+    background: linear-gradient(to right, rgb(16 185 129), rgb(5 150 105));
+  }
+
+  .bg-gradient-warning {
+    background: linear-gradient(to right, rgb(245 158 11), rgb(217 119 6));
+  }
+
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .shimmer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.2), transparent);
+    transform: translateX(-100%) skewX(-12deg);
+    animation: shimmer 2s infinite;
+  }
+}
